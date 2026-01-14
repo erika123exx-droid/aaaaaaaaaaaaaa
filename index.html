@@ -1,0 +1,85 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Sombras do Abismo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050507;--panel:#0d0d12;--border:#1e1e29;--blood:#8b0000;--text:#e6e6e6}
+body{margin:0;font-family:'Cinzel',serif;background:radial-gradient(circle at top,#0b0b12,#000);color:var(--text)}
+body.insane{animation:shake .15s infinite;filter:blur(1px)}
+@keyframes shake{0%{transform:translate(1px,1px)}50%{transform:translate(-1px,-2px)}100%{transform:translate(1px,-1px)}}
+header{text-align:center;padding:30px;border-bottom:1px solid var(--border)}
+nav button{margin:5px}
+section{display:none;padding:20px;max-width:1100px;margin:auto}
+section.active{display:block}
+.panel{background:var(--panel);border:1px solid var(--border);padding:20px;margin-bottom:20px}
+.log{max-height:200px;overflow:auto;border:1px solid var(--border);padding:10px}
+button{background:var(--blood);color:#fff;border:none;padding:8px 14px;cursor:pointer;margin:4px}
+input,textarea,select{width:100%;background:#07070c;color:#fff;border:1px solid var(--border);padding:6px;margin:6px 0}
+</style>
+</head>
+<body>
+<header><h1>Sombras do Abismo</h1></header>
+<nav>
+<button onclick="show('login')">Entrada</button>
+<button onclick="show('mesa')">Mesa</button>
+<button onclick="show('ficha')">Ficha</button>
+<button onclick="show('inventario')">Inventário</button>
+</nav>
+
+
+<section id="login" class="active">
+<div class="panel">
+<input id="player" placeholder="Nome">
+<input id="roomInput" placeholder="Código da campanha">
+<select id="role"><option value="player">Jogador</option><option value="master">Mestre</option></select>
+<button onclick="login()">Entrar</button>
+</div>
+</section>
+
+
+<section id="mesa">
+<div class="panel"><h3>Chat</h3><input id="chatInput"><button onclick="sendChat()">Enviar</button><div id="chat" class="log"></div></div>
+<div class="panel"><h3>Dados</h3>
+<button onclick="roll(6)">d6</button><button onclick="roll(10)">d10</button><button onclick="roll(20)">d20</button><button onclick="sanityTest()">Sanidade</button><p id="dice"></p></div>
+<div class="panel" id="masterBox" style="display:none">
+<h3>Decisão Global</h3>
+<textarea id="storyText" placeholder="Situação..."></textarea>
+<input id="A" placeholder="Opção A"><input id="B" placeholder="Opção B">
+<button onclick="createDecision()">Criar votação</button>
+</div>
+<div class="panel"><h3>História / Votação</h3><div id="story" class="log"></div></div>
+</section>
+
+
+<section id="ficha">
+<div class="panel">
+<input id="char" placeholder="Personagem">
+<textarea id="history" placeholder="História do personagem"></textarea>
+<textarea id="skills" placeholder="Habilidades (uma por linha)"></textarea>
+<input id="vida" type="number" value="10">
+<input id="sanidade" type="number" value="10" oninput="sanityFX()">
+<button onclick="saveFicha()">Salvar</button>
+</div>
+</section>
+
+
+<section id="inventario">
+<div class="panel">
+<input id="item" placeholder="Novo item">
+<button onclick="addItem()">Adicionar</button>
+<div id="items" class="log"></div>
+</div>
+</section>
+
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, push, onValue, set, onDisconnect } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+
+const firebaseConfig={apiKey:"AIzaSyC...",authDomain:"sombras-do-abismo-ad706.firebaseapp.com",databaseURL:"https://sombras-do-abismo-ad706-default-rtdb.firebaseio.com",projectId:"sombras-do-abismo-ad706",storageBucket:"sombras-do-abismo-ad706.appspot.com",messagingSenderId:"733359951665",appId:"1:733359951665:web:46120e1fd3dc1bcfb62a10"};
+```
